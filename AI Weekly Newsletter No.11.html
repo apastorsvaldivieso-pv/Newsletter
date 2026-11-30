@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Asset Management No. 11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,800;1,6..72,400;1,6..72,600&family=Archivo+Narrow:wght@500;700&display=swap">
+<style>
+/* Layout: a broadsheet front page. Nameplate, folio line, special-edition lead set as a lead story, then sections in newspaper columns; explainer and diary as boxed sidebars. */
+:root {
+  --paper: #EEEAE0;
+  --paper-2: #E4DFD2;
+  --ink: #1C1B18;
+  --ink-soft: #4A4740;
+  --rule: #2A2823;
+  --hair: #B9B2A2;
+  --accent: #081264;
+  --font-nameplate: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-head: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-label: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #171612; --paper-2: #211F1A; --ink: #ECE6D8; --ink-soft: #B5AE9E;
+    --rule: #D9D2C2; --hair: #4A463D; --accent: #9EADF5; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #171612; --paper-2: #211F1A; --ink: #ECE6D8; --ink-soft: #B5AE9E;
+  --rule: #D9D2C2; --hair: #4A463D; --accent: #9EADF5; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.sheet { max-width: 1120px; margin: 0 auto; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ears { display: flex; justify-content: space-between; gap: 16px; font-family: var(--font-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.ear { border: 1px solid var(--hair); padding: 6px 10px; max-width: 260px; line-height: 1.3; }
+.nameplate { text-align: center; padding-block: 8px 6px; }
+.nameplate h1 { font-family: var(--font-nameplate); font-weight: 800; font-size: clamp(34px, 7.2vw, 80px); line-height: 1.02; margin: 0; letter-spacing: -.015em; text-wrap: balance; }
+.motto { font-family: var(--font-head); font-style: italic; color: var(--ink-soft); font-size: 15px; margin-top: 6px; max-width: 70ch; margin-inline: auto; text-wrap: balance; }
+.folio { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); padding-block: 6px; margin-top: 10px; font-family: var(--font-label); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.folio .special { color: var(--accent); font-weight: 700; }
+
+.standfirst { font-family: var(--font-head); font-style: italic; font-size: 18px; color: var(--ink-soft); text-align: center; max-width: 62ch; margin: 18px auto 6px; text-wrap: balance; }
+
+.section-head { display: flex; align-items: center; gap: 12px; margin-block: 34px 16px; }
+.section-head h2 { font-family: var(--font-label); font-weight: 700; font-size: 14px; letter-spacing: .18em; text-transform: uppercase; margin: 0; white-space: nowrap; }
+.section-head::before, .section-head::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+
+.lead { border-bottom: 1px solid var(--rule); padding-bottom: 22px; }
+.lead h3 { font-family: var(--font-head); font-weight: 800; font-size: clamp(32px, 5vw, 58px); line-height: 1.04; margin: 0 0 10px; text-wrap: balance; letter-spacing: -.01em; }
+.lead .intro { font-size: 19px; max-width: 70ch; margin: 0 0 18px; }
+.figures { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; border-top: 1px solid var(--rule); }
+.figures li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 4px 14px; padding-block: 14px; border-bottom: 1px solid var(--hair); align-content: start; }
+.figures .n { font-family: var(--font-label); font-weight: 700; font-size: 13px; letter-spacing: .08em; color: var(--ink-soft); font-variant-numeric: tabular-nums; padding-top: 10px; }
+.figures .fig { display: block; font-family: var(--font-head); font-weight: 800; font-size: clamp(30px, 4vw, 42px); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -.01em; margin-bottom: 6px; }
+.figures p { margin: 0; hyphens: auto; min-width: 0; }
+
+.columns { column-count: 3; column-gap: 32px; column-rule: 1px solid var(--hair); }
+.story { break-inside: avoid; margin: 0 0 22px; padding-bottom: 18px; border-bottom: 1px solid var(--hair); }
+.story h3 { font-family: var(--font-head); font-weight: 800; font-size: 23px; line-height: 1.15; margin: 0 0 8px; text-wrap: balance; }
+.kicker { font-family: var(--font-label); font-weight: 700; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 6px; }
+.story p, .lead p { margin: 0 0 10px; hyphens: auto; }
+.why { font-size: 15.5px; font-style: italic; border-left: 2px solid var(--accent); padding-left: 10px; margin-top: 10px !important; color: var(--ink-soft); }
+.why b { font-family: var(--font-label); font-style: normal; font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); display: block; margin-bottom: 2px; }
+.lead .why { max-width: 70ch; margin-top: 16px !important; }
+
+.back { display: grid; grid-template-columns: 1.35fr 1fr; gap: 28px; margin-top: 30px; }
+.back > * { min-width: 0; }
+.explainer { border: 2px solid var(--rule); background: var(--paper-2); padding: 18px 20px; }
+.explainer .label, .box .label { font-family: var(--font-label); font-weight: 700; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.explainer h3 { font-family: var(--font-head); font-weight: 800; font-size: 34px; line-height: 1.05; margin: 4px 0 10px; }
+.explainer p { margin: 0 0 10px; }
+.box { border-top: 3px double var(--rule); border-bottom: 1px solid var(--rule); padding-block: 12px; }
+.box + .box { margin-top: 24px; }
+.box h3 { font-family: var(--font-head); font-weight: 800; font-size: 21px; line-height: 1.2; margin: 6px 0 6px; }
+.box p { margin: 0 0 8px; }
+.diary { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; }
+.diary li { display: grid; grid-template-columns: 76px 1fr; gap: 12px; align-items: baseline; border-bottom: 1px dotted var(--hair); padding-bottom: 10px; }
+.diary li:last-child { border-bottom: 0; }
+.diary .when { font-family: var(--font-label); font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.diary .what b { font-family: var(--font-head); }
+.diary .what { font-size: 15.5px; min-width: 0; }
+
+footer { margin-top: 36px; border-top: 3px double var(--rule); padding-top: 10px; font-family: var(--font-label); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 920px) {
+  .columns { column-count: 2; }
+  .back { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  body { font-size: 16.5px; }
+  .columns { column-count: 1; }
+  .figures { grid-template-columns: minmax(0, 1fr); }
+  .ear { display: none; }
+  .folio { justify-content: center; text-align: center; }
+  .diary li { grid-template-columns: 56px 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="ears">
+    <div class="ear">For Moody's asset management colleagues</div>
+    <div class="ear">Price: free, but it could land your next six-figure MCP deal $$$</div>
+  </div>
+  <header class="nameplate">
+    <h1>AI in Asset Management</h1>
+    <div class="motto">Nvidia's rebound after Huang's return, the FCA puts AI models on senior managers, and Morningstar shows MCP connectors bringing in new users. Also, fine-tuning explained.</div>
+  </header>
+  <div class="folio">
+    <span>No. 11</span>
+    <span>Week ending Sunday 29 November 2026</span>
+    <span>Monday 30 November</span>
+  </div>
+  <p class="standfirst">Hi everyone. This is this week's edition of the AI in Asset Management newsletter. About 1,500 words, a 6-minute read.</p>
+  <div class="section-head"><h2>Key stories</h2></div>
+  <article class="lead">
+<span class="kicker">Nvidia · Ratings</span>
+<h3>Nvidia rebounds as Huang returns, and Moody's and S&amp;P read it differently</h3>
+<p class="intro">Nvidia's board <a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director" target="_blank" rel="noopener">reinstated</a> Jensen Huang as CEO on 23 Nov, after he resigned earlier in the month. The shares rose 31.5% that day (<a href="https://wsvn.com/news/us-world/nvidia-ai-stocks-surge-huang-return/" target="_blank" rel="noopener">AP via WSVN</a>), adding nearly $1trn of market value (<a href="https://asiadaily.org/news/20460" target="_blank" rel="noopener">Asia Daily</a>), and the S&amp;P 500 rose 4.7%. Moody's said his return <a href="https://www.moodys.com/research/doc--PR_533905" target="_blank" rel="noopener">reduces near-term uncertainty</a> but leaves governance and regulatory questions open, and kept Nvidia at Aa1 stable. S&amp;P <a href="https://stockanalysis.com/news/nvidia-sp-rating-creditwatch-negative/" target="_blank" rel="noopener">put</a> its AA rating on CreditWatch negative and may cut it by one notch within 90 days.</p>
+<p class="why"><b>Between the lines</b>Huang's return added close to $1trn to Nvidia's value in a day. That shows how much of the AI trade still rides on one person.</p>
+</article>
+
+  <div class="columns" style="margin-top:22px">
+  <article class="story">
+<span class="kicker">Regulation · AI debt</span>
+<h3>The Bank of England says AI financing is hard to see through</h3>
+<p>The BoE's Financial Stability Report <a href="https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026" target="_blank" rel="noopener">calls</a> AI financing increasingly complex, circular and opaque, and says limited disclosure makes private market exposures hard to size. Some private credit funds are becoming more selective about AI and data centre deals, and some want to offload exposure. Apollo's Torsten Slok <a href="https://www.apollo.com/institutional/insights-news/insights/daily-spark/The-distress-in-software-is-about-to-get-worse" target="_blank" rel="noopener">says</a> software loans face both AI disruption and higher rates, with yields above 13% and a wall of maturities in 2028 and 2029.</p>
+<p class="why"><b>Why it matters</b>The Bank of England can't see how much private credit has gone into AI, and some funds are already pulling back. Lenders will have to track their own AI exposure, borrower by borrower.</p>
+</article>
+<article class="story">
+<span class="kicker">Regulation</span>
+<h3>The FCA makes senior managers answer for any AI model, vendors' included</h3>
+<p>The FCA's <a href="https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai" target="_blank" rel="noopener">approach to agentic AI</a> (24 Nov) says senior managers are responsible for every AI model in their area, built in-house or bought, and expects firms to show they understand how much autonomy each system has. The BoE's Financial Policy Committee <a href="https://www.bankofengland.co.uk/financial-policy-committee-record/2026/november-2026" target="_blank" rel="noopener">added</a> that accountability for agents' actions needs to be addressed rapidly, along with traceability: which agent acted, for whom and with what permissions.</p>
+<p class="why"><b>Why it matters</b>A named senior manager now has to stand behind every AI model their team uses. Sourced data with an audit trail makes that easier to defend.</p>
+</article>
+<article class="story">
+<span class="kicker">Moody's · Data</span>
+<h3>Moody's puts its data into Snowflake with zero-copy sharing</h3>
+<p>Moody's <a href="https://www.moodys.com/web/en/us/media-relations/press-releases/moodys-embeds-connected-intelligence-in-the-platforms-where-customers-build-with-ai.html" target="_blank" rel="noopener">now lets</a> clients query firmographics, financials, ownership, credit ratings and daily probability-of-default measures as continuously updated tables in their own Snowflake accounts, without copying the data. Our MCP connectors remain the route for agents that need data on demand. Zero-copy was last week's concept.</p>
+<p class="why"><b>Why it matters</b>Many asset managers already keep their data in Snowflake, so they can now use ours there. Their agents and users can still reach it through MCP.</p>
+</article>
+
+  </div>
+  <div class="section-head"><h2>Competition</h2></div>
+  <div class="columns">
+  <article class="story">
+<span class="kicker">PitchBook · MCP</span>
+<h3>Morningstar shows PitchBook's MCP connector is bringing in new users</h3>
+<p>In an <a href="https://www.sec.gov/Archives/edgar/data/1289419/000128941926000058/morningstarresponsestoin.htm" target="_blank" rel="noopener">investor Q&amp;A</a> (25 Nov), Morningstar said extra users at PitchBook clients who can only access the PitchBook connector, without a platform seat, made up roughly a quarter of the year-on-year growth in PitchBook licensed users in Q3.</p>
+<p class="why"><b>Why it matters</b>Paying for data through a connector, without a platform seat, is catching on. That gives us a public reference point in our MCP pricing conversations.</p>
+</article>
+<article class="story">
+<span class="kicker">Thomson Reuters · Models</span>
+<h3>Thomson Reuters says its own model beats the frontier labs on its heaviest task</h3>
+<p>CEO Steve Hasker <a href="https://ng.investing.com/news/stock-market-news/thomson-reuters-at-td-securities-technology-conference-ai-fuels-growth-push-93CH-2825050" target="_blank" rel="noopener">said</a> (23 Nov) TR's own model, built on its content, is faster, cheaper and more accurate than the latest frontier models at reviewing thousands of documents into a table. That lets TR keep flat pricing instead of charging by usage, and it will run the model inside the law firm Skadden's own environment.</p>
+<p class="why"><b>Between the lines</b>More firms are training models on their own data, known as fine-tuning (this week's concept), and TR's results suggest that can beat the frontier labs on specific tasks.</p>
+</article>
+<article class="story">
+<span class="kicker">Anthropic · MCP</span>
+<h3>Anthropic lets MCP connectors ship skills</h3>
+<p>Anthropic <a href="https://claude.com/resources/articles/skills-over-mcp-tasks-and-more" target="_blank" rel="noopener">launched</a> skills over MCP in beta (24 Nov), so a connector can bring packaged workflows along with its data tools.</p>
+<p class="why"><b>Why it matters</b>A data provider can now ship a workflow, such as a credit memo, inside its connector.</p>
+</article>
+<article class="story">
+<span class="kicker">Models · Benchmarks</span>
+<h3>The top models are tied on finance tasks, at very different costs</h3>
+<p>SemiAnalysis <a href="https://newsletter.semianalysis.com/p/evaluating-recent-model-releases" target="_blank" rel="noopener">tested</a> the latest models on its finance tasks (26 Nov). Opus 5.5 scored 54.6%, Fable 5.2 53.6% and GPT-6.2 Astra 53.5%, effectively a tie. Fable cost 6.6x as much per task as Astra.</p>
+<p class="why"><b>Between the lines</b>When models score the same, cost per task and the data behind the answer make the difference.</p>
+</article>
+<article class="story">
+<span class="kicker">S&P · Workflows</span>
+<h3>S&amp;P adds an AI tool that turns its data into pitch decks and memos</h3>
+<p>Capital IQ Pro users can now add Farsight, a New York AI start-up S&amp;P invested in this year, which builds pitch decks, financial models and investment memos from Capital IQ Pro data and the firm's own templates (<a href="https://www.globenewswire.com/news-release/2026/11/24/3409322/0/en/farsight-launches-ai-powered-integration-in-capital-iq-pro.html" target="_blank" rel="noopener">Farsight</a>).</p>
+<p class="why"><b>Between the lines</b>S&amp;P is selling the finished task as well as the data behind it.</p>
+</article>
+
+  </div>
+  <div class="section-head"><h2>What asset managers are doing</h2></div>
+  <div class="columns">
+  <article class="story">
+<span class="kicker">Private equity</span>
+<h3>Private equity firms check their portfolios for AI disruption</h3>
+<p>Blackstone has built AI disruption assessments into its investment process, and Brookfield and KKR are developing their own, the <a href="https://economictimes.indiatimes.com/industry/services/consultancy-/-audit/mega-funds-step-up-scrutiny-of-investments-amid-growing-uncertainty-over-ai/articleshow/136272432.cms" target="_blank" rel="noopener">Economic Times</a> reported. At Carlyle's US CEO Forum, more than 80% of the portfolio companies surveyed are past the AI pilot stage (<a href="https://www.carlyle.com/up-close-with-carlyle/carlyle-ceo-forum-whats-ahead-for-2027" target="_blank" rel="noopener">Carlyle</a>).</p>
+<p class="why"><b>Zoom in</b>Moody's made a similar point this week: AI can hurt a company's credit through its competitors, new entrants and customers, even before the company adopts AI itself (<a href="https://www.moodys.com/research/doc--PBC_1501625" target="_blank" rel="noopener">Moody's</a>).</p>
+</article>
+<article class="story">
+<span class="kicker">Hedge funds · Agents</span>
+<h3>A Chinese quant fund builds an operating system for AI agents</h3>
+<p>Feng Ji, founder of the $4bn quant fund Baiont, is building a kernel that controls what AI agents can access, from files to memory and permissions, through his start-up Cosmic Dawn (<a href="https://hedgeweek.com/news/baiont-quant-founder-builds-operating-system-for-ai-agents" target="_blank" rel="noopener">Bloomberg via Hedgeweek</a>). He plans to use it across Baiont's research and trading.</p>
+<p class="why"><b>Between the lines</b>Controlling what each agent can access, which the BoE also flagged (above), is becoming an engineering job in its own right.</p>
+</article>
+<article class="story">
+<span class="kicker">Trading firms · Compute</span>
+<h3>Trading firms save analyst hours but pay more for compute</h3>
+<p>AI cut the time Citadel Securities' researchers need to evaluate a new dataset from about 40 hours to two (<a href="https://www.risk.net/awards/7964540/flow-market-maker-of-the-year-citadel-securities" target="_blank" rel="noopener">Risk.net</a>). Meanwhile suppliers are asking up to 45% more for AI servers months after the orders were signed, and trading firms Jane Street, Optiver and HRT are among the buyers hit, the <a href="https://www.ft.com/content/dd2a6594-6146-4ff1-ac8e-54749c1fc99f" target="_blank" rel="noopener">FT reported</a>.</p>
+<p class="why"><b>Between the lines</b>AI saves trading firms research time, but the computing power behind it is getting more expensive.</p>
+</article>
+<article class="story">
+<span class="kicker">Traditional managers · Data</span>
+<h3>Schroders builds its AI agents on one data foundation</h3>
+<p>Schroders has standardised its data on Snowflake so it can run AI agents and an MCP server on top of it, Sam Hood, its global head of enterprise data platforms, <a href="https://diginomica.com/how-schroders-has-standardized-its-data-foundation-build-platform-agentic-ai" target="_blank" rel="noopener">told diginomica</a>. He says the average time to build a data product fell from 16 weeks to four.</p>
+<p class="why"><b>Zoom in</b>Large managers like Schroders keep their data in their own environment, which is where our Snowflake launch (above) fits.</p>
+</article>
+<article class="story">
+<span class="kicker">Private equity · Legal</span>
+<h3>US law firms delay private equity deals over AI</h3>
+<p>US law firms weighing a sale to private equity are holding off, as investors want to see how they will adapt their billing to AI, the <a href="https://www.ft.com/content/efad50b4-5d99-4472-9ea8-896f7602e958" target="_blank" rel="noopener">FT reported</a>.</p>
+<p class="why"><b>Zoom out</b>AI risk now shows up in underwriting well outside tech.</p>
+</article>
+
+  </div>
+  <div class="back">
+    <section class="explainer" aria-labelledby="concept">
+      <span class="label">Concept of the week</span>
+      <h3 id="concept">Fine-tuning</h3>
+      <p>Fine-tuning means taking a model that has already been trained and training it further on a smaller, specialised dataset, so it does one kind of job better. Prompts and retrieval change what you give the model; fine-tuning changes the model itself. Fireworks says it pays off when terminology must stay consistent, formats are strict and the same task repeats at scale, and that smaller fine-tuned models can beat larger ones on narrow tasks. Think of hiring a smart graduate and putting them through your firm's credit training: same person, but now they write memos your way. You'll hear this from clients when they ask whether to train a model on their own data, like Thomson Reuters (above), or use a frontier model with good data plugged in. Explainer from Fireworks: <a href="https://fireworks.ai/blog/llm-fine-tuning" target="_blank" rel="noopener">Deep-Dive into LLM Fine-Tuning</a></p>
+    </section>
+    <div>
+      <section class="box" aria-labelledby="wyt">
+        <span class="label" id="wyt">Worth your time</span>
+        <h3><a href="https://www.anthropic.com/research/working-with-ai" target="_blank" rel="noopener">Working with AI</a></h3>
+        <p>Anthropic, 23 Nov. Anthropic ran 66 interviews at 58 US companies, all its customers, on how AI is changing their work. About two-thirds report hiring less rather than firing, and one investment manager replaced a $10,000-a-year third-party product with a deal tracker it built itself.</p>
+      </section>
+      <section class="box" aria-labelledby="diary">
+        <span class="label" id="diary">This week</span>
+        <ul class="diary">
+<li><span class="when">30 Nov</span><span class="what"><b>ICMA Secondary Markets and AMIC Buy-side Forum</b>, London, 30 Nov. Includes a panel on AI in fixed income trading. Registration has closed. <a href="https://www.icmagroup.org/events/icma-secondary-markets-and-amic-buyside-forum/" target="_blank" rel="noopener">ICMA</a></span></li>
+<li><span class="when">30 Nov–4 Dec</span><span class="what"><b>AWS re:Invent</b>, Las Vegas, 30 Nov to 4 Dec. <a href="https://aws.amazon.com/events/reinvent/" target="_blank" rel="noopener">AWS</a></span></li>
+<li><span class="when">1 Dec</span><span class="what"><b>Agentic AI Summit</b>, London, 1 Dec, with BlackRock's Mari Parry on why agent systems break in production. <a href="https://world.aiacceleratorinstitute.com/location/agenticailondon/agenda" target="_blank" rel="noopener">AI Accelerator Institute</a></span></li>
+<li><span class="when">1–2 Dec</span><span class="what"><b>Reuters NEXT</b>, New York, 1 to 2 Dec. <a href="https://events.reutersevents.com/next/hub" target="_blank" rel="noopener">Reuters Events</a></span></li>
+<li><span class="when">2–3 Dec</span><span class="what"><b>ECB Conference on Financial Stability and Macroprudential Policy</b>, Frankfurt, 2 to 3 Dec, with papers on using AI to assess financial stability risks. <a href="https://www.ecb.europa.eu/press/conferences/html/20261202_financial_stability.en.html" target="_blank" rel="noopener">ECB</a></span></li>
+        </ul>
+      </section>
+      <section class="box" aria-labelledby="coming">
+        <span class="label" id="coming">Coming up</span>
+        <ul class="diary">
+<li><span class="when">9 Dec</span><span class="what"><b>Anthropic webinar: How Anthropic secures its agents</b>, 9 Dec. <a href="https://claude.com/resources/webinars/how-anthropic-secures-its-agents" target="_blank" rel="noopener">Claude</a></span></li>
+<li><span class="when">9 Dec</span><span class="what"><b>Results to listen to for AI</b>: Broadcom 9 Dec (<a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026" target="_blank" rel="noopener">Broadcom</a>), FactSet 17 Dec (<a href="https://investor.factset.com/news-releases/news-release-details/factset-schedules-first-quarter-2027-earnings-call" target="_blank" rel="noopener">FactSet</a>).</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <span>Edited by Alvaro de Pastors</span>
+    <span>Every fact linked to its source</span>
+  </footer>
+</div>
+</body>
+</html>
